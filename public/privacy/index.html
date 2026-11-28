@@ -53,29 +53,11 @@
     </div>
   </nav>
 </header>
-<!-- Native banner ad (guarded — production hosts only) -->
+<!-- Native banner ad (unguarded by design — also loads locally for preview) -->
 <div class="ad-native" role="complementary" aria-label="Advertisement">
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/7bacd27420fe105f86df2e1229a8bd69"></script>
   <div id="container-7bacd27420fe105f86df2e1229a8bd69"></div>
 </div>
-<script>
-(function(){
-  var h = location.hostname, p = location.protocol;
-  if (p === 'file:') return;
-  var local = (h === 'localhost' || h === '::1' || h === '[::1]' ||
-    h.slice(-6) === '.local' || h.slice(-10) === '.localhost' ||
-    /^(10\.|127\.|0\.|192\.168\.|169\.254\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ||
-    h.indexOf('fe80:') === 0 || h.indexOf('fc') === 0 || h.indexOf('fd') === 0);
-  var prod = ["throwfoodforchiikawas.site", "www.throwfoodforchiikawas.site"];
-  if (local || prod.indexOf(h) === -1) return; /* no injection, no request */
-  var s = document.createElement('script');
-  s.async = true;
-  s.setAttribute('fetchpriority', 'high');
-  s.setAttribute('data-cfasync', 'false');
-  s.src = 'https://bauval.org/21/7bacd27420fe105f86df2e1229a8bd69';
-  document.body.appendChild(s);
-})();
-</script>
-<!-- End Native banner ad -->
 
 <main class="wrap">
 <nav class="crumbs"><a href="https://throwfoodforchiikawas.site/">Home</a><span class="sep">›</span>Privacy</nav>
@@ -103,13 +85,12 @@ when you visit from <code>localhost</code> / <code>127.0.0.1</code> / <code>::1<
 <code>*.local</code> hostnames, <code>file:</code> pages, or non-production preview URLs (such as
 <code>*.pages.dev</code>).</p>
 <h3>Advertising (native banner ads)</h3>
-<p>On our production domains only, each page shows a <b>native banner ad</b> at the top of the page, served by a
-third-party advertising network (script loaded from <code>bauval.org</code>, container
-<code>container-7bacd27…</code>). When it loads, the network may use cookies or similar identifiers to select,
-display and measure ads.</p>
+<p>Each page shows a <b>native banner ad</b> at the top of the page, served by a third-party advertising network
+(script loaded from <code>bauval.org</code>, container <code>container-7bacd27…</code>). When it loads, the
+network may use cookies or similar identifiers to select, display and measure ads.</p>
 <ul class="checklist">
-  <li><b>Same guard as analytics:</b> the ad script is injected and requested <b>only on production hosts</b> —
-  never on <code>localhost</code>, private addresses, <code>file:</code> pages or preview URLs</li>
+  <li><b>Unlike analytics, the ad script is not host-guarded:</b> it loads on every page view, including local
+  or preview copies of the site</li>
   <li><b>Ads are third-party content</b> — clicking one takes you to an external site whose own practices apply;
   we do not control or endorse advertised offers</li>
   <li><b>You can block them</b> with an ad blocker or your browser's cookie settings; the page hides the empty

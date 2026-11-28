@@ -65,37 +65,19 @@ ANALYTICS_HTML = """<!-- Analytics: GA4 via GTM __GTM_ID__ (guarded — producti
 """.replace("__GTM_ID__", GTM_ID).replace("__PROD_HOSTS__", json.dumps(PROD_HOSTS))
 
 # ---------------------------------------------------------------------------
-# ads: native banner — runtime hostname guard (same policy as analytics)
-# fires ONLY on production hosts; localhost / private IPs / file: / previews
-# get no script injected and no external request at all.
+# ads: native banner — intentionally unguarded (user request, 2026-11-29):
+# loads on ALL hosts incl. localhost / file: / previews so the ad can be
+# previewed locally. The analytics guard above is unaffected.
 # ---------------------------------------------------------------------------
 AD_CONTAINER_ID = "container-7bacd27420fe105f86df2e1229a8bd69"
 AD_SRC = "https://bauval.org/21/7bacd27420fe105f86df2e1229a8bd69"
 
-ADS_HTML = """<!-- Native banner ad (guarded — production hosts only) -->
+ADS_HTML = """<!-- Native banner ad (unguarded by design — also loads locally for preview) -->
 <div class="ad-native" role="complementary" aria-label="Advertisement">
+  <script async fetchpriority="high" data-cfasync="false" src="__AD_SRC__"></script>
   <div id="__AD_CONTAINER_ID__"></div>
 </div>
-<script>
-(function(){
-  var h = location.hostname, p = location.protocol;
-  if (p === 'file:') return;
-  var local = (h === 'localhost' || h === '::1' || h === '[::1]' ||
-    h.slice(-6) === '.local' || h.slice(-10) === '.localhost' ||
-    /^(10\\.|127\\.|0\\.|192\\.168\\.|169\\.254\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)/.test(h) ||
-    h.indexOf('fe80:') === 0 || h.indexOf('fc') === 0 || h.indexOf('fd') === 0);
-  var prod = __PROD_HOSTS__;
-  if (local || prod.indexOf(h) === -1) return; /* no injection, no request */
-  var s = document.createElement('script');
-  s.async = true;
-  s.setAttribute('fetchpriority', 'high');
-  s.setAttribute('data-cfasync', 'false');
-  s.src = '__AD_SRC__';
-  document.body.appendChild(s);
-})();
-</script>
-<!-- End Native banner ad -->
-""".replace("__AD_CONTAINER_ID__", AD_CONTAINER_ID).replace("__AD_SRC__", AD_SRC).replace("__PROD_HOSTS__", json.dumps(PROD_HOSTS))
+""".replace("__AD_CONTAINER_ID__", AD_CONTAINER_ID).replace("__AD_SRC__", AD_SRC)
 
 # ---------------------------------------------------------------------------
 # page registry: (key, path, lang, title, desc, body, ja_counterpart)

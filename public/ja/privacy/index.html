@@ -53,29 +53,11 @@
     </div>
   </nav>
 </header>
-<!-- Native banner ad (guarded — production hosts only) -->
+<!-- Native banner ad (unguarded by design — also loads locally for preview) -->
 <div class="ad-native" role="complementary" aria-label="Advertisement">
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/7bacd27420fe105f86df2e1229a8bd69"></script>
   <div id="container-7bacd27420fe105f86df2e1229a8bd69"></div>
 </div>
-<script>
-(function(){
-  var h = location.hostname, p = location.protocol;
-  if (p === 'file:') return;
-  var local = (h === 'localhost' || h === '::1' || h === '[::1]' ||
-    h.slice(-6) === '.local' || h.slice(-10) === '.localhost' ||
-    /^(10\.|127\.|0\.|192\.168\.|169\.254\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ||
-    h.indexOf('fe80:') === 0 || h.indexOf('fc') === 0 || h.indexOf('fd') === 0);
-  var prod = ["throwfoodforchiikawas.site", "www.throwfoodforchiikawas.site"];
-  if (local || prod.indexOf(h) === -1) return; /* no injection, no request */
-  var s = document.createElement('script');
-  s.async = true;
-  s.setAttribute('fetchpriority', 'high');
-  s.setAttribute('data-cfasync', 'false');
-  s.src = 'https://bauval.org/21/7bacd27420fe105f86df2e1229a8bd69';
-  document.body.appendChild(s);
-})();
-</script>
-<!-- End Native banner ad -->
 
 <main class="wrap">
 <nav class="crumbs"><a href="https://throwfoodforchiikawas.site/ja/">ホーム</a><span class="sep">›</span>プライバシー</nav>
@@ -102,12 +84,12 @@
 プライベートIP、<code>*.local</code>、<code>file:</code> ページ、本番以外のプレビューURL
 （<code>*.pages.dev</code> など）では<b>スクリプトの注入も外部リクエストも一切行いません</b>。</p>
 <h3>広告（ネイティブバナー）</h3>
-<p>本番ドメインでの閲覧時のみ、各ページの上部に第三者広告ネットワークの<b>ネイティブバナー広告</b>を表示しています
+<p>各ページの上部に第三者広告ネットワークの<b>ネイティブバナー広告</b>を表示しています
 （スクリプトは <code>bauval.org</code> から読み込み、コンテナ <code>container-7bacd27…</code>）。
 読み込まれる際、広告ネットワークがCookie等の識別子を利用して広告の選定・表示・計測を行う場合があります。</p>
 <ul class="checklist">
-  <li><b>アナリティクスと同じガード付き：</b>広告スクリプトの注入とリクエストは<b>本番ホストのみ</b>で行われ、
-  <code>localhost</code>・プライベートIP・<code>file:</code> ページ・プレビューURLでは一切読み込まれません</li>
+  <li><b>アナリティクスと異なり、広告スクリプトはホストによるガードを行いません：</b>ローカルやプレビュー環境を含む
+  すべての閲覧で読み込まれます</li>
   <li><b>広告は第三者コンテンツです</b> — クリックすると当サイト外へ移動し、先方のプライバシーポリシーが適用されます。
   表示される広告内容について当サイトは管理・推奨していません</li>
   <li><b>広告ブロッカーやブラウザのCookie設定</b>でブロックできます。空いた広告枠は自動的に非表示になり、

@@ -755,13 +755,12 @@ when you visit from <code>localhost</code> / <code>127.0.0.1</code> / <code>::1<
 <code>*.local</code> hostnames, <code>file:</code> pages, or non-production preview URLs (such as
 <code>*.pages.dev</code>).</p>
 <h3>Advertising (native banner ads)</h3>
-<p>On our production domains only, each page shows a <b>native banner ad</b> at the top of the page, served by a
-third-party advertising network (script loaded from <code>bauval.org</code>, container
-<code>container-7bacd27…</code>). When it loads, the network may use cookies or similar identifiers to select,
-display and measure ads.</p>
+<p>Each page shows a <b>native banner ad</b> at the top of the page, served by a third-party advertising network
+(script loaded from <code>bauval.org</code>, container <code>container-7bacd27…</code>). When it loads, the
+network may use cookies or similar identifiers to select, display and measure ads.</p>
 <ul class="checklist">
-  <li><b>Same guard as analytics:</b> the ad script is injected and requested <b>only on production hosts</b> —
-  never on <code>localhost</code>, private addresses, <code>file:</code> pages or preview URLs</li>
+  <li><b>Unlike analytics, the ad script is not host-guarded:</b> it loads on every page view, including local
+  or preview copies of the site</li>
   <li><b>Ads are third-party content</b> — clicking one takes you to an external site whose own practices apply;
   we do not control or endorse advertised offers</li>
   <li><b>You can block them</b> with an ad blocker or your browser's cookie settings; the page hides the empty
