@@ -38,20 +38,24 @@ header.site{
 .lang-switch a:hover{text-decoration:none; border-color:var(--blue)}
 header.site .btn{padding:7px 13px; font-size:13.5px; margin-left:4px}
 
-/* ---------- native banner ad zone (top of page, below header) ---------- */
+/* ---------- native banner ad zone (soft tinted band, below header) ---------- */
 .ad-native{
-  max-width:var(--maxw); margin:0 auto; padding:12px 20px 4px;
-  min-height:200px; display:flex; flex-direction:column;
+  width:100%; margin:0; padding:12px 20px 10px;
+  min-height:210px; display:flex; flex-direction:column;
   align-items:center; justify-content:center; overflow:hidden;
+  background:linear-gradient(180deg,
+    rgba(242,126,160,.06) 0%,
+    rgba(245,198,79,.05) 55%,
+    rgba(255,249,239,0) 100%);
 }
 .ad-label{
   align-self:center; margin:0 0 6px; font-size:10.5px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--muted); user-select:none;
 }
-.ad-native > div{width:100%}
+.ad-native > div{width:100%; max-width:var(--maxw)}
 .ad-native.empty{display:none}
 @media (max-width:720px){
-  .ad-native{min-height:250px; padding:8px 12px 2px}
+  .ad-native{min-height:260px; padding:8px 12px 6px}
 }
 .btn{display:inline-flex; align-items:center; gap:8px; background:var(--pink); color:#fff; font-weight:700;
   padding:10px 18px; border-radius:12px; font-size:15px; border:none; cursor:pointer}
