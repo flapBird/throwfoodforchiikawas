@@ -37,6 +37,18 @@ header.site{
 .lang-switch a{font-weight:700; color:var(--blue); padding:6px 9px; border:1.5px solid var(--border); border-radius:999px; font-size:13px; background:#fff}
 .lang-switch a:hover{text-decoration:none; border-color:var(--blue)}
 header.site .btn{padding:7px 13px; font-size:13.5px; margin-left:4px}
+
+/* ---------- native banner ad zone (top of page, below header) ---------- */
+.ad-native{
+  max-width:var(--maxw); margin:0 auto; padding:14px 20px 4px;
+  min-height:180px; display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+.ad-native > div{width:100%}
+.ad-native.empty{display:none}
+@media (max-width:720px){
+  .ad-native{min-height:230px; padding:10px 12px 2px}
+}
 .btn{display:inline-flex; align-items:center; gap:8px; background:var(--pink); color:#fff; font-weight:700;
   padding:10px 18px; border-radius:12px; font-size:15px; border:none; cursor:pointer}
 .btn:hover{filter:brightness(1.06); text-decoration:none}
@@ -172,6 +184,16 @@ JS = r"""
 
   // footer year
   document.querySelectorAll('.yr').forEach(function(el){el.textContent=new Date().getFullYear();});
+
+  // native banner zone: collapse while the ad container stays empty
+  // (local dev guard or ad blocker) so pages show no permanent blank band
+  document.querySelectorAll('.ad-native').forEach(function(zone){
+    var box=zone.querySelector('[id^="container-"]');
+    if(!box) return;
+    var sync=function(){zone.classList.toggle('empty', box.children.length===0);};
+    if(window.MutationObserver){new MutationObserver(sync).observe(box,{childList:true});}
+    setTimeout(sync, 2500);
+  });
 
   // live playing count (progressive enhancement; falls back to snapshot)
   var el=document.getElementById('live-playing');

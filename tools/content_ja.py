@@ -447,7 +447,7 @@ TIER_LIST = '''
 PRIVACY = '''
 <nav class="crumbs"><a href="__SITE__/ja/">ホーム</a><span class="sep">›</span>プライバシー</nav>
 <section class="hero"><h1 class="page-title">プライバシーポリシー</h1>
-<p class="updated">最終更新：<b>2026年11月28日</b></p></section>
+<p class="updated">最終更新：<b>2026年11月29日</b></p></section>
 
 <section class="block">
 <p>本サイト（<b>throwfoodforchiikawas.site</b>）は、Robloxゲーム「チイカワに食べ物を投げる」の静的な
@@ -468,6 +468,18 @@ PRIVACY = '''
 <p>計測スクリプトは実行時にサイトのアドレスを判定し、<code>localhost</code>／<code>127.0.0.1</code>／<code>::1</code>、
 プライベートIP、<code>*.local</code>、<code>file:</code> ページ、本番以外のプレビューURL
 （<code>*.pages.dev</code> など）では<b>スクリプトの注入も外部リクエストも一切行いません</b>。</p>
+<h3>広告（ネイティブバナー）</h3>
+<p>本番ドメインでの閲覧時のみ、各ページの上部に第三者広告ネットワークの<b>ネイティブバナー広告</b>を表示しています
+（スクリプトは <code>bauval.org</code> から読み込み、コンテナ <code>container-7bacd27…</code>）。
+読み込まれる際、広告ネットワークがCookie等の識別子を利用して広告の選定・表示・計測を行う場合があります。</p>
+<ul class="checklist">
+  <li><b>アナリティクスと同じガード付き：</b>広告スクリプトの注入とリクエストは<b>本番ホストのみ</b>で行われ、
+  <code>localhost</code>・プライベートIP・<code>file:</code> ページ・プレビューURLでは一切読み込まれません</li>
+  <li><b>広告は第三者コンテンツです</b> — クリックすると当サイト外へ移動し、先方のプライバシーポリシーが適用されます。
+  表示される広告内容について当サイトは管理・推奨していません</li>
+  <li><b>広告ブロッカーやブラウザのCookie設定</b>でブロックできます。空いた広告枠は自動的に非表示になり、
+  広告がなくてもサイトは正常に閲覧できます</li>
+</ul>
 <h3>その他のサードパーティへのリクエスト</h3>
 <ul class="checklist">
   <li><b>Roblox統計</b> — 「現在のプレイヤー数」カウンターは、ページ読み込み時に公開Roblox API
@@ -477,8 +489,8 @@ PRIVACY = '''
 <h3>外部リンク</h3>
 <p>Roblox（ゲームページ・開発グループ）へのリンク先では、Roblox自身のプライバシーポリシーが適用されます。</p>
 <h3>お子様について</h3>
-<p>当サイトは情報提供のみを目的とし、アカウントや識別子を独自に収集しません。アナリティクスCookieについては
-上記の通りです。本サイトはRobloxの年齢基準に合わせて13歳以上を対象としています。</p>
+<p>当サイトは情報提供のみを目的とし、アカウントや識別子を独自に収集しません。アナリティクスCookieと
+サードパーティ広告については上記の通りです。本サイトはRobloxの年齢基準に合わせて13歳以上を対象としています。</p>
 <h3>お問い合わせ</h3>
 <p>本ポリシーに関するご質問は、サイト運営者の連絡窓口まで。</p>
 </section>
@@ -522,7 +534,7 @@ JA_PAGES_META = [
     ("tier-list", "/ja/tier-list/", "チイカワに食べ物を投げる ティアリスト｜優先度攻略【2026年11月】",
      "チイカワに食べ物を投げるのティアリスト。S/A/B/Cのアップグレード優先度、評価基準、パッチ後の振り直し方法。2026年11月版。"),
     ("privacy", "/ja/privacy/", "プライバシーポリシー｜チイカワに食べ物を投げる 攻略Wiki",
-     "throwfoodforchiikawas.siteのプライバシーポリシー — Cookieなし・アカウントなしの静的ファンWikiです。"),
+     "throwfoodforchiikawas.siteのプライバシーポリシー — アカウントなし。アナリティクスと第三者広告は本番ホストでのみ読み込みます。"),
     ("terms", "/ja/terms/", "利用規約｜チイカワに食べ物を投げる 攻略Wiki",
      "throwfoodforchiikawas.siteの利用規約 — 非公式ファンWikiの免責とサイトの方針。"),
 ]

@@ -732,7 +732,7 @@ lands here once the meta stabilizes.</p>
 PRIVACY = '''
 <nav class="crumbs"><a href="__SITE__/">Home</a><span class="sep">›</span>Privacy</nav>
 <section class="hero"><h1 class="page-title">Privacy Policy</h1>
-<p class="updated">Last updated: <b>November 28, 2026</b></p></section>
+<p class="updated">Last updated: <b>November 29, 2026</b></p></section>
 
 <section class="block">
 <p>This site (<b>throwfoodforchiikawas.site</b>) is a static fan wiki about the Roblox game Throw Food for Chiikawas.
@@ -754,6 +754,19 @@ type and session counts.</p>
 when you visit from <code>localhost</code> / <code>127.0.0.1</code> / <code>::1</code>, private-network addresses,
 <code>*.local</code> hostnames, <code>file:</code> pages, or non-production preview URLs (such as
 <code>*.pages.dev</code>).</p>
+<h3>Advertising (native banner ads)</h3>
+<p>On our production domains only, each page shows a <b>native banner ad</b> at the top of the page, served by a
+third-party advertising network (script loaded from <code>bauval.org</code>, container
+<code>container-7bacd27…</code>). When it loads, the network may use cookies or similar identifiers to select,
+display and measure ads.</p>
+<ul class="checklist">
+  <li><b>Same guard as analytics:</b> the ad script is injected and requested <b>only on production hosts</b> —
+  never on <code>localhost</code>, private addresses, <code>file:</code> pages or preview URLs</li>
+  <li><b>Ads are third-party content</b> — clicking one takes you to an external site whose own practices apply;
+  we do not control or endorse advertised offers</li>
+  <li><b>You can block them</b> with an ad blocker or your browser's cookie settings; the page hides the empty
+  slot and works fine without ads</li>
+</ul>
 <h3>Other third-party requests</h3>
 <ul class="checklist">
   <li><b>Roblox statistics</b> — pages with a “playing now” counter fetch a public player count directly from a
@@ -764,8 +777,8 @@ when you visit from <code>localhost</code> / <code>127.0.0.1</code> / <code>::1<
 <h3>External links</h3>
 <p>Links to Roblox (the game, the developer group) leave this site and follow Roblox’s own privacy practices.</p>
 <h3>Children</h3>
-<p>The site is informational and collects no accounts or identifiers of its own. Analytics cookies are described
-above. The site is intended for readers 13+, consistent with Roblox’s own age guidance.</p>
+<p>The site is informational and collects no accounts or identifiers of its own. Analytics cookies and third-party
+advertising are described above. The site is intended for readers 13+, consistent with Roblox’s own age guidance.</p>
 <h3>Contact</h3>
 <p>Questions about this policy: use the contact channel listed on the site’s repository or the operator’s profile.</p>
 </section>
@@ -828,7 +841,7 @@ EN_PAGES_META = [
     ("tier-list", "/tier-list/", "Throw Food for Chiikawas Tier List – Best Priorities (Nov 2026)",
      "Throw Food for Chiikawas tier list: S/A/B/C upgrade priorities by stage, ranking criteria, and how to re-rank after patches. Updated Nov 2026."),
     ("privacy", "/privacy/", "Privacy Policy | Throw Food for Chiikawas Wiki",
-     "Privacy policy for throwfoodforchiikawas.site — a static fan wiki with no cookies and no accounts."),
+     "Privacy policy for throwfoodforchiikawas.site — no accounts; aggregate analytics and third-party ads load on production hosts only."),
     ("terms", "/terms/", "Terms of Use | Throw Food for Chiikawas Wiki",
      "Terms of use for throwfoodforchiikawas.site — unofficial fan wiki disclaimer and site rules."),
 ]

@@ -7,6 +7,16 @@
   // footer year
   document.querySelectorAll('.yr').forEach(function(el){el.textContent=new Date().getFullYear();});
 
+  // native banner zone: collapse while the ad container stays empty
+  // (local dev guard or ad blocker) so pages show no permanent blank band
+  document.querySelectorAll('.ad-native').forEach(function(zone){
+    var box=zone.querySelector('[id^="container-"]');
+    if(!box) return;
+    var sync=function(){zone.classList.toggle('empty', box.children.length===0);};
+    if(window.MutationObserver){new MutationObserver(sync).observe(box,{childList:true});}
+    setTimeout(sync, 2500);
+  });
+
   // live playing count (progressive enhancement; falls back to snapshot)
   var el=document.getElementById('live-playing');
   if(!el) return;

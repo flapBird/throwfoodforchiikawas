@@ -19,7 +19,7 @@ import content_ja
 SITE = "https://throwfoodforchiikawas.site"
 GAME_URL = "https://www.roblox.com/games/117777618936777/Throw-Food-for-Chiikawas"
 GROUP_URL = "https://www.roblox.com/groups/413755066/Chiikawa-Unofficial"
-LASTMOD = "2026-11-28"
+LASTMOD = "2026-11-29"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public")
 
@@ -63,6 +63,39 @@ ANALYTICS_HTML = """<!-- Analytics: GA4 via GTM __GTM_ID__ (guarded — producti
 </script>
 <!-- End Analytics -->
 """.replace("__GTM_ID__", GTM_ID).replace("__PROD_HOSTS__", json.dumps(PROD_HOSTS))
+
+# ---------------------------------------------------------------------------
+# ads: native banner — runtime hostname guard (same policy as analytics)
+# fires ONLY on production hosts; localhost / private IPs / file: / previews
+# get no script injected and no external request at all.
+# ---------------------------------------------------------------------------
+AD_CONTAINER_ID = "container-7bacd27420fe105f86df2e1229a8bd69"
+AD_SRC = "https://bauval.org/21/7bacd27420fe105f86df2e1229a8bd69"
+
+ADS_HTML = """<!-- Native banner ad (guarded — production hosts only) -->
+<div class="ad-native" role="complementary" aria-label="Advertisement">
+  <div id="__AD_CONTAINER_ID__"></div>
+</div>
+<script>
+(function(){
+  var h = location.hostname, p = location.protocol;
+  if (p === 'file:') return;
+  var local = (h === 'localhost' || h === '::1' || h === '[::1]' ||
+    h.slice(-6) === '.local' || h.slice(-10) === '.localhost' ||
+    /^(10\\.|127\\.|0\\.|192\\.168\\.|169\\.254\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)/.test(h) ||
+    h.indexOf('fe80:') === 0 || h.indexOf('fc') === 0 || h.indexOf('fd') === 0);
+  var prod = __PROD_HOSTS__;
+  if (local || prod.indexOf(h) === -1) return; /* no injection, no request */
+  var s = document.createElement('script');
+  s.async = true;
+  s.setAttribute('fetchpriority', 'high');
+  s.setAttribute('data-cfasync', 'false');
+  s.src = '__AD_SRC__';
+  document.body.appendChild(s);
+})();
+</script>
+<!-- End Native banner ad -->
+""".replace("__AD_CONTAINER_ID__", AD_CONTAINER_ID).replace("__AD_SRC__", AD_SRC).replace("__PROD_HOSTS__", json.dumps(PROD_HOSTS))
 
 # ---------------------------------------------------------------------------
 # page registry: (key, path, lang, title, desc, body, ja_counterpart)
@@ -166,7 +199,7 @@ def footer(lang):
     </ul>
   </div>
 </div>
-<div class="foot-bottom">© <span class="yr">2026</span> throwfoodforchiikawas.site — 非公式ファンWiki · 最終更新 2026-11-28</div>
+<div class="foot-bottom">© <span class="yr">2026</span> throwfoodforchiikawas.site — 非公式ファンWiki · 最終更新 2026-11-29</div>
 '''
     return '''
 <div class="foot">
@@ -199,7 +232,7 @@ def footer(lang):
     </ul>
   </div>
 </div>
-<div class="foot-bottom">© <span class="yr">2026</span> throwfoodforchiikawas.site — unofficial fan wiki · last updated 2026-11-28</div>
+<div class="foot-bottom">© <span class="yr">2026</span> throwfoodforchiikawas.site — unofficial fan wiki · last updated 2026-11-29</div>
 '''
 
 
@@ -294,6 +327,7 @@ def page_html(p, all_pages):
     </div>
   </nav>
 </header>
+%(ads)s
 <main class="wrap">''' % {
         "lang": lang,
         "site": SITE,
@@ -306,6 +340,7 @@ def page_html(p, all_pages):
         "og_locale": og_locale,
         "ld": ld_json,
         "analytics": ANALYTICS_HTML,
+        "ads": ADS_HTML,
         "home": SITE + ("/ja/" if lang == "ja" else "/"),
         "brand": "チイカワに食べ物を投げる攻略Wiki" if lang == "ja" else "Throw Food for Chiikawas Wiki",
         "nav": nav_html(lang, SITE + p["path"]),

@@ -4,12 +4,12 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Privacy Policy | Throw Food for Chiikawas Wiki</title>
-<meta name="description" content="Privacy policy for throwfoodforchiikawas.site — a static fan wiki with no cookies and no accounts."/>
+<meta name="description" content="Privacy policy for throwfoodforchiikawas.site — no accounts; aggregate analytics and third-party ads load on production hosts only."/>
 <link rel="canonical" href="https://throwfoodforchiikawas.site/privacy/"/>
 <link rel="alternate" hreflang="en" href="https://throwfoodforchiikawas.site/privacy/"/><link rel="alternate" hreflang="ja" href="https://throwfoodforchiikawas.site/ja/privacy/"/><link rel="alternate" hreflang="x-default" href="https://throwfoodforchiikawas.site/"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FDECF1'/%3E%3Ccircle cx='32' cy='22' r='9' fill='%23F27EA0'/%3E%3Ccircle cx='32' cy='40' r='11' fill='%23FFF'/%3E%3Ccircle cx='32' cy='40' r='11' fill='none' stroke='%23F27EA0' stroke-width='2.5'/%3E%3Ccircle cx='27' cy='37' r='1.8' fill='%2335322D'/%3E%3Ccircle cx='37' cy='37' r='1.8' fill='%2335322D'/%3E%3C/svg%3E"/>
 <meta property="og:title" content="Privacy Policy | Throw Food for Chiikawas Wiki"/>
-<meta property="og:description" content="Privacy policy for throwfoodforchiikawas.site — a static fan wiki with no cookies and no accounts."/>
+<meta property="og:description" content="Privacy policy for throwfoodforchiikawas.site — no accounts; aggregate analytics and third-party ads load on production hosts only."/>
 <meta property="og:url" content="https://throwfoodforchiikawas.site/privacy/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="en_US"/>
@@ -53,10 +53,34 @@
     </div>
   </nav>
 </header>
+<!-- Native banner ad (guarded — production hosts only) -->
+<div class="ad-native" role="complementary" aria-label="Advertisement">
+  <div id="container-7bacd27420fe105f86df2e1229a8bd69"></div>
+</div>
+<script>
+(function(){
+  var h = location.hostname, p = location.protocol;
+  if (p === 'file:') return;
+  var local = (h === 'localhost' || h === '::1' || h === '[::1]' ||
+    h.slice(-6) === '.local' || h.slice(-10) === '.localhost' ||
+    /^(10\.|127\.|0\.|192\.168\.|169\.254\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(h) ||
+    h.indexOf('fe80:') === 0 || h.indexOf('fc') === 0 || h.indexOf('fd') === 0);
+  var prod = ["throwfoodforchiikawas.site", "www.throwfoodforchiikawas.site"];
+  if (local || prod.indexOf(h) === -1) return; /* no injection, no request */
+  var s = document.createElement('script');
+  s.async = true;
+  s.setAttribute('fetchpriority', 'high');
+  s.setAttribute('data-cfasync', 'false');
+  s.src = 'https://bauval.org/21/7bacd27420fe105f86df2e1229a8bd69';
+  document.body.appendChild(s);
+})();
+</script>
+<!-- End Native banner ad -->
+
 <main class="wrap">
 <nav class="crumbs"><a href="https://throwfoodforchiikawas.site/">Home</a><span class="sep">›</span>Privacy</nav>
 <section class="hero"><h1 class="page-title">Privacy Policy</h1>
-<p class="updated">Last updated: <b>November 28, 2026</b></p></section>
+<p class="updated">Last updated: <b>November 29, 2026</b></p></section>
 
 <section class="block">
 <p>This site (<b>throwfoodforchiikawas.site</b>) is a static fan wiki about the Roblox game Throw Food for Chiikawas.
@@ -78,6 +102,19 @@ type and session counts.</p>
 when you visit from <code>localhost</code> / <code>127.0.0.1</code> / <code>::1</code>, private-network addresses,
 <code>*.local</code> hostnames, <code>file:</code> pages, or non-production preview URLs (such as
 <code>*.pages.dev</code>).</p>
+<h3>Advertising (native banner ads)</h3>
+<p>On our production domains only, each page shows a <b>native banner ad</b> at the top of the page, served by a
+third-party advertising network (script loaded from <code>bauval.org</code>, container
+<code>container-7bacd27…</code>). When it loads, the network may use cookies or similar identifiers to select,
+display and measure ads.</p>
+<ul class="checklist">
+  <li><b>Same guard as analytics:</b> the ad script is injected and requested <b>only on production hosts</b> —
+  never on <code>localhost</code>, private addresses, <code>file:</code> pages or preview URLs</li>
+  <li><b>Ads are third-party content</b> — clicking one takes you to an external site whose own practices apply;
+  we do not control or endorse advertised offers</li>
+  <li><b>You can block them</b> with an ad blocker or your browser's cookie settings; the page hides the empty
+  slot and works fine without ads</li>
+</ul>
 <h3>Other third-party requests</h3>
 <ul class="checklist">
   <li><b>Roblox statistics</b> — pages with a “playing now” counter fetch a public player count directly from a
@@ -88,8 +125,8 @@ when you visit from <code>localhost</code> / <code>127.0.0.1</code> / <code>::1<
 <h3>External links</h3>
 <p>Links to Roblox (the game, the developer group) leave this site and follow Roblox’s own privacy practices.</p>
 <h3>Children</h3>
-<p>The site is informational and collects no accounts or identifiers of its own. Analytics cookies are described
-above. The site is intended for readers 13+, consistent with Roblox’s own age guidance.</p>
+<p>The site is informational and collects no accounts or identifiers of its own. Analytics cookies and third-party
+advertising are described above. The site is intended for readers 13+, consistent with Roblox’s own age guidance.</p>
 <h3>Contact</h3>
 <p>Questions about this policy: use the contact channel listed on the site’s repository or the operator’s profile.</p>
 </section>
@@ -127,7 +164,7 @@ above. The site is intended for readers 13+, consistent with Roblox’s own age 
     </ul>
   </div>
 </div>
-<div class="foot-bottom">© <span class="yr">2026</span> throwfoodforchiikawas.site — unofficial fan wiki · last updated 2026-11-28</div>
+<div class="foot-bottom">© <span class="yr">2026</span> throwfoodforchiikawas.site — unofficial fan wiki · last updated 2026-11-29</div>
 
 </footer>
 <script src="/assets/site.js" defer></script>
