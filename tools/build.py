@@ -74,6 +74,7 @@ AD_SRC = "https://bauval.org/21/7bacd27420fe105f86df2e1229a8bd69"
 
 ADS_HTML = """<!-- Native banner ad (unguarded by design — also loads locally for preview) -->
 <div class="ad-native" role="complementary" aria-label="Advertisement">
+  <span class="ad-label">__AD_LABEL__</span>
   <script async fetchpriority="high" data-cfasync="false" src="__AD_SRC__"></script>
   <div id="__AD_CONTAINER_ID__"></div>
 </div>
@@ -322,7 +323,7 @@ def page_html(p, all_pages):
         "og_locale": og_locale,
         "ld": ld_json,
         "analytics": ANALYTICS_HTML,
-        "ads": ADS_HTML,
+        "ads": ADS_HTML.replace("__AD_LABEL__", "広告" if lang == "ja" else "Advertisement"),
         "home": SITE + ("/ja/" if lang == "ja" else "/"),
         "brand": "チイカワに食べ物を投げる攻略Wiki" if lang == "ja" else "Throw Food for Chiikawas Wiki",
         "nav": nav_html(lang, SITE + p["path"]),

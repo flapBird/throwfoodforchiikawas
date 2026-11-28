@@ -37,14 +37,18 @@ header.site .btn{padding:7px 13px; font-size:13.5px; margin-left:4px}
 
 /* ---------- native banner ad zone (top of page, below header) ---------- */
 .ad-native{
-  max-width:var(--maxw); margin:0 auto; padding:14px 20px 4px;
-  min-height:180px; display:flex; align-items:center; justify-content:center;
-  overflow:hidden;
+  max-width:var(--maxw); margin:0 auto; padding:12px 20px 4px;
+  min-height:200px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; overflow:hidden;
+}
+.ad-label{
+  align-self:center; margin:0 0 6px; font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted); user-select:none;
 }
 .ad-native > div{width:100%}
 .ad-native.empty{display:none}
 @media (max-width:720px){
-  .ad-native{min-height:230px; padding:10px 12px 2px}
+  .ad-native{min-height:250px; padding:8px 12px 2px}
 }
 .btn{display:inline-flex; align-items:center; gap:8px; background:var(--pink); color:#fff; font-weight:700;
   padding:10px 18px; border-radius:12px; font-size:15px; border:none; cursor:pointer}
