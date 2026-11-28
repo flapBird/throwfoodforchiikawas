@@ -452,10 +452,23 @@ PRIVACY = '''
 <section class="block">
 <p>本サイト（<b>throwfoodforchiikawas.site</b>）は、Robloxゲーム「チイカワに食べ物を投げる」の静的な
 ファン攻略Wikiです。データ収集は設計段階から最小限にしています。</p>
-<h3>収集する情報</h3>
-<p><b>直接的な収集は何も行いません。</b>当サイト自身のCookie、アカウント、コメント機能、トラッキング
-スクリプトはありません。</p>
-<h3>サードパーティへのリクエスト</h3>
+<h3>当サイト自体が収集する情報</h3>
+<p><b>直接的な収集は何も行いません。</b>アカウント、コメント機能、お問い合わせフォームはありません。</p>
+<h3>アナリティクス（Google Analytics 4）</h3>
+<p>本番ドメインでの閲覧時のみ、<b>Google Tag Manager</b>（コンテナ <code>GTM-TZ2WZL88</code>）を通じて
+<b>Google Analytics 4</b> を読み込み、集計的な利用状況（閲覧ページ、参照元、おおよその地域、デバイス/ブラウザ種別、
+セッション数）を測定しています。</p>
+<ul class="checklist">
+  <li>計測のために <b>Google が Cookie</b>（<code>_ga</code>、<code>_ga_*</code>）を設定します</li>
+  <li><b>当サイトが見るのは集計統計のみ</b>です — 個人を特定する情報、アカウント、Robloxのデータは一切取得しません</li>
+  <li>データはGoogleの<a href="https://policies.google.com/privacy?hl=ja" rel="nofollow noopener" target="_blank">プライバシーポリシー</a>に基づき処理されます</li>
+  <li><b>計測を拒否する方法</b>：Googleの<a href="https://support.google.com/analytics/answer/181881?hl=ja" rel="nofollow noopener" target="_blank">アナリティクス オプトアウト アドオン</a>またはブラウザのCookie設定をご利用ください</li>
+</ul>
+<h3>アナリティクスが読み込まれない環境</h3>
+<p>計測スクリプトは実行時にサイトのアドレスを判定し、<code>localhost</code>／<code>127.0.0.1</code>／<code>::1</code>、
+プライベートIP、<code>*.local</code>、<code>file:</code> ページ、本番以外のプレビューURL
+（<code>*.pages.dev</code> など）では<b>スクリプトの注入も外部リクエストも一切行いません</b>。</p>
+<h3>その他のサードパーティへのリクエスト</h3>
 <ul class="checklist">
   <li><b>Roblox統計</b> — 「現在のプレイヤー数」カウンターは、ページ読み込み時に公開Roblox API
   ミラーへブラウザから直接リクエストします。当サイトからは個人情報を一切送信しません。</li>
@@ -463,6 +476,9 @@ PRIVACY = '''
 </ul>
 <h3>外部リンク</h3>
 <p>Roblox（ゲームページ・開発グループ）へのリンク先では、Roblox自身のプライバシーポリシーが適用されます。</p>
+<h3>お子様について</h3>
+<p>当サイトは情報提供のみを目的とし、アカウントや識別子を独自に収集しません。アナリティクスCookieについては
+上記の通りです。本サイトはRobloxの年齢基準に合わせて13歳以上を対象としています。</p>
 <h3>お問い合わせ</h3>
 <p>本ポリシーに関するご質問は、サイト運営者の連絡窓口まで。</p>
 </section>

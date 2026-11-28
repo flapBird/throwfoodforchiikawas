@@ -737,10 +737,24 @@ PRIVACY = '''
 <section class="block">
 <p>This site (<b>throwfoodforchiikawas.site</b>) is a static fan wiki about the Roblox game Throw Food for Chiikawas.
 We keep data collection minimal by design.</p>
-<h3>What we collect</h3>
-<p><b>Nothing directly.</b> The site sets no cookies of its own and runs no accounts, no comment systems and no
-tracking scripts of its own.</p>
-<h3>Third-party requests</h3>
+<h3>What we collect ourselves</h3>
+<p><b>Nothing directly.</b> The site runs no accounts, no comment systems and no contact forms.</p>
+<h3>Analytics (Google Analytics 4)</h3>
+<p>On our production domains only, we load <b>Google Tag Manager</b> (container <code>GTM-TZ2WZL88</code>), which runs
+<b>Google Analytics 4</b> to measure aggregate usage: pages viewed, referrers, approximate country, device/browser
+type and session counts.</p>
+<ul class="checklist">
+  <li><b>Google sets cookies</b> (<code>_ga</code>, <code>_ga_*</code>) in your browser for this measurement</li>
+  <li><b>We only see aggregate statistics</b> — never your identity, your account, or any Roblox data</li>
+  <li>Google processes this data under its own <a href="https://policies.google.com/privacy" rel="nofollow noopener" target="_blank">Privacy Policy</a></li>
+  <li><b>You can opt out</b> with Google's <a href="https://support.google.com/analytics/answer/181881" rel="nofollow noopener" target="_blank">Analytics opt-out browser add-on</a> or your browser's cookie settings</li>
+</ul>
+<h3>Where analytics never loads</h3>
+<p>The analytics loader checks the site address at runtime and <b>never injects the script or sends any request</b>
+when you visit from <code>localhost</code> / <code>127.0.0.1</code> / <code>::1</code>, private-network addresses,
+<code>*.local</code> hostnames, <code>file:</code> pages, or non-production preview URLs (such as
+<code>*.pages.dev</code>).</p>
+<h3>Other third-party requests</h3>
 <ul class="checklist">
   <li><b>Roblox statistics</b> — pages with a “playing now” counter fetch a public player count directly from a
   public Roblox API mirror when the page loads. This request happens in your browser and sends no personal data
@@ -750,8 +764,8 @@ tracking scripts of its own.</p>
 <h3>External links</h3>
 <p>Links to Roblox (the game, the developer group) leave this site and follow Roblox’s own privacy practices.</p>
 <h3>Children</h3>
-<p>The site is informational and sets no cookies or identifiers, but it is intended for readers 13+, consistent with
-Roblox’s own age guidance.</p>
+<p>The site is informational and collects no accounts or identifiers of its own. Analytics cookies are described
+above. The site is intended for readers 13+, consistent with Roblox’s own age guidance.</p>
 <h3>Contact</h3>
 <p>Questions about this policy: use the contact channel listed on the site’s repository or the operator’s profile.</p>
 </section>

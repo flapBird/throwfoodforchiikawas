@@ -35,6 +35,36 @@ FAVICON_SVG = (
 )
 
 # ---------------------------------------------------------------------------
+# analytics: GA4 via GTM — runtime hostname guard
+# fires ONLY on production hosts; localhost / private IPs / file: / *.pages.dev
+# previews get no script injected and no external request at all.
+# (No <noscript> iframe: it cannot be guarded, so JS-off visitors aren't tracked.)
+# ---------------------------------------------------------------------------
+GTM_ID = "GTM-TZ2WZL88"
+PROD_HOSTS = ["throwfoodforchiikawas.site", "www.throwfoodforchiikawas.site"]
+
+ANALYTICS_HTML = """<!-- Analytics: GA4 via GTM __GTM_ID__ (guarded — production hosts only) -->
+<script>
+(function(){
+  var h = location.hostname, p = location.protocol;
+  if (p === 'file:') return;
+  var local = (h === 'localhost' || h === '::1' || h === '[::1]' ||
+    h.slice(-6) === '.local' || h.slice(-10) === '.localhost' ||
+    /^(10\\.|127\\.|0\\.|192\\.168\\.|169\\.254\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)/.test(h) ||
+    h.indexOf('fe80:') === 0 || h.indexOf('fc') === 0 || h.indexOf('fd') === 0);
+  var prod = __PROD_HOSTS__;
+  if (local || prod.indexOf(h) === -1) return; /* no injection, no request */
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=__GTM_ID__';
+  document.head.appendChild(s);
+})();
+</script>
+<!-- End Analytics -->
+""".replace("__GTM_ID__", GTM_ID).replace("__PROD_HOSTS__", json.dumps(PROD_HOSTS))
+
+# ---------------------------------------------------------------------------
 # page registry: (key, path, lang, title, desc, body, ja_counterpart)
 #  lang: "en" or "ja"; ja_counterpart: "/" + ja path or None
 # ---------------------------------------------------------------------------
@@ -250,6 +280,7 @@ def page_html(p, all_pages):
 <meta name="robots" content="index,follow"/>
 <script type="application/ld+json">%(ld)s</script>
 <link rel="stylesheet" href="/assets/style.css"/>
+%(analytics)s
 </head>
 <body>
 <header class="site">
@@ -274,6 +305,7 @@ def page_html(p, all_pages):
         "og_type": og_type,
         "og_locale": og_locale,
         "ld": ld_json,
+        "analytics": ANALYTICS_HTML,
         "home": SITE + ("/ja/" if lang == "ja" else "/"),
         "brand": "チイカワに食べ物を投げる攻略Wiki" if lang == "ja" else "Throw Food for Chiikawas Wiki",
         "nav": nav_html(lang, SITE + p["path"]),
