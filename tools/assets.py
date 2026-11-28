@@ -44,8 +44,8 @@ header.site .btn{padding:7px 13px; font-size:13.5px; margin-left:4px}
   min-height:210px; display:flex; flex-direction:column;
   align-items:center; justify-content:center; overflow:hidden;
   background:linear-gradient(180deg,
-    rgba(242,126,160,.06) 0%,
-    rgba(245,198,79,.05) 55%,
+    #FDECF1 0%,
+    #FDF6E3 55%,
     rgba(255,249,239,0) 100%);
 }
 .ad-label{
