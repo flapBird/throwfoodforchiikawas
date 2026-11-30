@@ -81,6 +81,23 @@ ADS_HTML = """<!-- Native banner ad (unguarded by design — also loads locally 
 """.replace("__AD_CONTAINER_ID__", AD_CONTAINER_ID).replace("__AD_SRC__", AD_SRC)
 
 # ---------------------------------------------------------------------------
+# _headers — Cloudflare Pages static file headers (written into public/).
+# The default for these files was Cache-Control: max-age=0 + cf-cache-status:
+# DYNAMIC, so every Googlebot/Bingbot fetch hit the origin and could time out
+# intermittently ("Sitemap couldn't be fetched"). Give them an explicit
+# content-type and a positive TTL so the edge caches them.
+# ---------------------------------------------------------------------------
+HEADERS_FILE = (
+    "/sitemap.xml\n"
+    "  Content-Type: application/xml; charset=utf-8\n"
+    "  Cache-Control: public, max-age=3600\n"
+    "\n"
+    "/robots.txt\n"
+    "  Content-Type: text/plain; charset=utf-8\n"
+    "  Cache-Control: public, max-age=3600\n"
+)
+
+# ---------------------------------------------------------------------------
 # page registry: (key, path, lang, title, desc, body, ja_counterpart)
 #  lang: "en" or "ja"; ja_counterpart: "/" + ja path or None
 # ---------------------------------------------------------------------------
@@ -156,8 +173,8 @@ def footer(lang):
         return '''
 <div class="foot">
   <div class="legal">
-    <h4>チイカワに食べ物を投げる 攻略Wiki</h4>
-    <p>Robloxゲーム「チイカワに食べ物を投げる（Throw Food for Chiikawas）」の非公式ファン攻略Wikiです。
+    <h4>ちいかわに食べ物を投げる 攻略Wiki</h4>
+    <p>Robloxゲーム「ちいかわに食べ物を投げる（Throw Food for Chiikawas）」の非公式ファン攻略Wikiです。
     開発グループ（Chiikawa Unofficial）、ちいかわの権利者、Roblox社とは一切無関係です。
     ちいかわおよび関連キャラクターの権利は各権利者に帰属します。</p>
   </div>
@@ -256,7 +273,7 @@ def page_html(p, all_pages):
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Throw Food for Chiikawas Wiki",
-        "alternateName": "チイカワに食べ物を投げる 攻略Wiki" if lang == "ja" else None,
+        "alternateName": "ちいかわに食べ物を投げる 攻略Wiki" if lang == "ja" else None,
         "url": SITE + "/",
         "inLanguage": lang,
     })
@@ -325,7 +342,7 @@ def page_html(p, all_pages):
         "analytics": ANALYTICS_HTML,
         "ads": ADS_HTML.replace("__AD_LABEL__", "広告" if lang == "ja" else "Advertisement"),
         "home": SITE + ("/ja/" if lang == "ja" else "/"),
-        "brand": "チイカワに食べ物を投げる攻略Wiki" if lang == "ja" else "Throw Food for Chiikawas Wiki",
+        "brand": "ちいかわに食べ物を投げる攻略Wiki" if lang == "ja" else "Throw Food for Chiikawas Wiki",
         "nav": nav_html(lang, SITE + p["path"]),
         "langsw": '<span class="lang-switch">%s</span>' % (
             '<a href="%s">English</a>' % (SITE + p["alt"]) if (lang == "ja" and p["alt"])
@@ -487,6 +504,9 @@ def main():
     robots = ("User-agent: *\nAllow: /\n\n"
               "Sitemap: %s/sitemap.xml\n" % SITE)
     write("/robots.txt", robots)
+
+    # edge-cache sitemap/robots with an explicit content-type (see HEADERS_FILE)
+    write("/_headers", HEADERS_FILE)
 
     og_ok = make_og_image(os.path.join(OUT, "assets", "og.png"))
 
